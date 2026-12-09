@@ -1,5 +1,13 @@
-function BookCard({book}) {
+function BookCard({book, isLoaned, onBorrow}) {
     const { title, author, genre, pages, available } = book
+    const canBorrow = available && !isLoaned
+
+    let availabilityLabel = 'Disponível'
+  if (isLoaned) {
+    availabilityLabel = 'Emprestado'
+  } else if (!available) {
+    availabilityLabel = 'Indisponível'
+  }
 
     return (
         <article className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition
@@ -21,14 +29,22 @@ function BookCard({book}) {
                 {pages} paginas
             </p>
             <p
-            className={`mt-4 text-sm font-medium ${
-            available
+        className={`mt-4 text-sm font-medium ${
+          canBorrow
             ? 'text-emerald-700 dark:text-emerald-400'
             : 'text-rose-700 dark:text-rose-400'
-            }`}
+        }`}
       >
-            {available ? 'Disponível' : 'Indisponível'}
+        {availabilityLabel}
             </p>
+            <button
+            type="button"
+            disabled={!canBorrow}
+            onClick={() => onBorrow(book)}
+            className="mt-4 w-full rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 dark:disabled:bg-slate-700 dark:disabled:text-slate-400"
+      >
+            {isLoaned ? 'Emprestado' : 'Emprestar'}
+            </button>
         </article>
     )
 }

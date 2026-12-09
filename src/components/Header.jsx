@@ -1,4 +1,4 @@
-function Header({bookCount}) {
+function Header({ bookCount, loanCount }) {
     return (
         <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
             <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-6">
@@ -10,7 +10,14 @@ function Header({bookCount}) {
                 <p className="mt-1 hidden text-sm text-slate-600 dark:text-slate-400 sm:inline"> Um bom livro sempre acha um novo leitor
                 </p>
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-300"> {bookCount} livros no acervo </p>
+            <div className="flex gap-5 text-sm text-slate-600 dark:text-slate-300">
+                <p>{bookCount} livros no acervo</p>
+                <p>Empréstimos ({loanCount})</p>
+            </div>
+            </div>
+            <div className="flex flex-wrap gap-5 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
+                <p>{bookCount} livros no acervo</p>
+                <p>Emprestimos ({loanCount})</p>
             </div>
         </header>
     )

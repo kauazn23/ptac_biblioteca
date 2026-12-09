@@ -1,5 +1,5 @@
 export const genres = [
-    'todos',
+    'Todos',
     'ficção',
     'fantasia',
     'mistério',
@@ -21,7 +21,7 @@ export const books = [
         title: '1984',
         author: 'George Orwell',
         genre: 'ficção',
-        pages: '328',
+        pages: 328,
         available: false,
     },
     {
@@ -29,23 +29,23 @@ export const books = [
         title: 'Crime e castigo',
         author: 'Fiódor Dostoiévski',
         genre: 'história',
-        pages: '671',
+        pages: 671,
         available: true,
     },
     {
         id: 4,
         title: 'Hamlet',
         author: 'William Shakespeare',
-        genre: 'história',
-        pages: '342',
+        genre: 'ciência',
+        pages: 342,
         available: true,
     },
     {
         id: 5,
         title: 'Cem anos de solidão',
         author: 'Gabriel García Márquez',
-        genre: 'ficcção',
-        pages: '417',
+        genre: 'ficção',
+        pages: 417,
         available: false,
     },
     {
@@ -53,7 +53,7 @@ export const books = [
         title: 'Anna Kariênina',
         author: 'Liev Tolstói',
         genre: 'história',
-        pages: '864',
+        pages: 864,
         available: true,
     },
     {
@@ -61,7 +61,7 @@ export const books = [
         title: 'Odisséia',
         author: 'Homero',
         genre: 'fantasia',
-        pages: '541',
+        pages: 541,
         available: false,
     },
     {
