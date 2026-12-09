@@ -1,0 +1,36 @@
+function BookCard({book}) {
+    const { title, author, genre, pages, available } = book
+
+    return (
+        <article className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition
+        hover:-translate-y-1 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+            <div className="mb-5 flex h-28 items-end rounded-lg bg-emerald-50 p-4 transition group-hover:bg-emerald-100 dark:bg-emerald-950 dark:group-hover:bg-emerald-900">
+                <span className="text-4xl font-bold text-emerald-800 dark:text-emerald-200">
+                    {title.charAt(0)}
+                </span>
+            </div>
+
+            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                {genre}
+            </p>
+            <h2 className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
+                {title}
+            </h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{author}</p>
+            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+                {pages} paginas
+            </p>
+            <p
+            className={`mt-4 text-sm font-medium ${
+            available
+            ? 'text-emerald-700 dark:text-emerald-400'
+            : 'text-rose-700 dark:text-rose-400'
+            }`}
+      >
+            {available ? 'Disponível' : 'Indisponível'}
+            </p>
+        </article>
+    )
+}
+
+export default BookCard
