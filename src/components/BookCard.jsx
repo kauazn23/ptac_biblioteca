@@ -1,12 +1,39 @@
+import { useState } from "react"
+import { emitActivity } from '../lib/eventBus.js'
+
+function checkAvailability(isAvailable){
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(isAvailable)
+        }, 800)
+    })
+}
+
 function BookCard({book, isLoaned, onBorrow}) {
     const { title, author, genre, pages, available } = book
     const canBorrow = available && !isLoaned
+    const [isChecking, setIsChecking] = useState(false)
+    const [availabilityMessage, setAvailabilityMessage] = useState('')
 
     let availabilityLabel = 'Disponível'
   if (isLoaned) {
     availabilityLabel = 'Emprestado'
   } else if (!available) {
     availabilityLabel = 'Indisponível'
+  }
+
+  async function handleAvailabilityCheck(){
+    setIsChecking(true)
+    setAvailabilityMessage('')
+
+    const isAvailableNow = await checkAvailability(canBorrow)
+    const result = isAvailableNow
+    ? 'Disponivel para emprestimo'
+    : 'indisponivel no momento'
+
+    setAvailabilityMessage(result)
+    setIsChecking(false)
+    emitActivity(`Consulta concluída: ${title} — ${result}`)
   }
 
     return (
@@ -45,6 +72,20 @@ function BookCard({book, isLoaned, onBorrow}) {
       >
             {isLoaned ? 'Emprestado' : 'Emprestar'}
             </button>
+
+            <button type="button"
+            disabled={isChecking}
+            onClick={handleAvailabilityCheck}
+            className="mt-2 w-full rounded-lg border border-emerald-700 px-4 oy-2 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-wait disabled:opacity-70 dark:text-emerald-300 dark:hover:bg-slate-800">
+                {isChecking ? 'consultando...' : 'consultar disponibilidade'}
+            </button>
+
+            {availabilityMessage && (
+                <p role="status"
+                className="mt-3 text-sm text-slate-700 dark:text-slate-300">
+                    {availabilityMessage}
+                </p>
+            )}
         </article>
     )
 }

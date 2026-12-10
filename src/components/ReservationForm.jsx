@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import { emitActivity } from '../lib/eventBus'
 
 function ReservationForm({books}) {
     const [bookID, setBookId] =useState('')
@@ -38,6 +39,8 @@ function ReservationForm({books}) {
         setemail('')
         setBookId('')
         setConfirmation(`Reserva registrada para "${selectedBook.title}".`)
+
+        emitActivity(`Reserva registrada: ${selectedBook.title}`)
     }
     function clearFeedback(){
         setError('')

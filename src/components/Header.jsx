@@ -10,10 +10,6 @@ function Header({ bookCount, loanCount }) {
                 <p className="mt-1 hidden text-sm text-slate-600 dark:text-slate-400 sm:inline"> Um bom livro sempre acha um novo leitor
                 </p>
             </div>
-            <div className="flex gap-5 text-sm text-slate-600 dark:text-slate-300">
-                <p>{bookCount} livros no acervo</p>
-                <p>Empréstimos ({loanCount})</p>
-            </div>
             </div>
             <div className="flex flex-wrap gap-5 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
                 <p>{bookCount} livros no acervo</p>
