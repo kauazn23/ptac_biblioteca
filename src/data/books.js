@@ -22,7 +22,7 @@ export const books = [
         author: 'George Orwell',
         genre: 'ficção',
         pages: 328,
-        available: false,
+        available: true,
     },
     {
         id: 3,
@@ -30,7 +30,7 @@ export const books = [
         author: 'Fiódor Dostoiévski',
         genre: 'história',
         pages: 671,
-        available: true,
+        available: false,
     },
     {
         id: 4,
@@ -54,7 +54,7 @@ export const books = [
         author: 'Liev Tolstói',
         genre: 'história',
         pages: 864,
-        available: true,
+        available: false,
     },
     {
         id: 7,
@@ -62,7 +62,7 @@ export const books = [
         author: 'Homero',
         genre: 'fantasia',
         pages: 541,
-        available: false,
+        available: true,
     },
     {
         id: 8,

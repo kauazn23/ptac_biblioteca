@@ -5,6 +5,7 @@ import FilterBar from './components/FilterBar.jsx'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
 import LoanPanel from './components/LoanPanel.jsx'
+import ReservationForm from "./components/ReservationForm.jsx"
 
 function App() {
   const [activeGenre, setActiveGenre] = useState('Todos')
@@ -48,6 +49,7 @@ function App() {
           activeGenre={activeGenre}
           onGenreChange={setActiveGenre}
         />
+        <ReservationForm books={books} />
         <LoanPanel loans={loans} onReturn={handleReturn} />
         <BookGrid
           books={visibleBooks}
