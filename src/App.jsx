@@ -1,35 +1,51 @@
-import { useState } from "react"
-import {books, genres} from './data/books.js'
+import { useState } from 'react'
+import { books, genres } from './data/books.js'
+import ActivityPanel from './components/ActivityPanel.jsx'
 import BookGrid from './components/BookGrid.jsx'
 import FilterBar from './components/FilterBar.jsx'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
 import LoanPanel from './components/LoanPanel.jsx'
-import ReservationForm from "./components/ReservationForm.jsx"
+import ReservationForm from './components/ReservationForm.jsx'
+import { emitActivity } from './lib/eventBus.js'
 
 function App() {
   const [activeGenre, setActiveGenre] = useState('Todos')
   const [loans, setLoans] = useState([])
 
-  const visibleBooks = activeGenre === 'Todos'
-  ? books
-  : books.filter((book) => book.genre === activeGenre)
+  const visibleBooks =
+    activeGenre === 'Todos'
+      ? books
+      : books.filter((book) => book.genre === activeGenre)
 
-  function handleBorrow(book){
-    if(!book.available) return
+  function handleGenreChange(genre) {
+    setActiveGenre(genre)
+    emitActivity(`Filtro aplicado: ${genre}`)
+  }
+
+  function handleBorrow(book) {
+    if (!book.available || loans.some((loan) => loan.id === book.id)) {
+      return
+    }
 
     setLoans((currentLoans) => {
-      const alreadyLoaned = currentLoans.some((loan) => loan.id === book.id)
-      if(alreadyLoaned) return currentLoans
+      if (currentLoans.some((loan) => loan.id === book.id)) {
+        return currentLoans
+      }
 
       return [...currentLoans, book]
     })
+    emitActivity(`Livro emprestado: ${book.title}`)
   }
 
   function handleReturn(bookId) {
+    const returnedBook = loans.find((book) => book.id === bookId)
+    if (!returnedBook) return
+
     setLoans((currentLoans) =>
       currentLoans.filter((book) => book.id !== bookId),
     )
+    emitActivity(`Livro devolvido: ${returnedBook.title}`)
   }
 
   return (
@@ -47,10 +63,11 @@ function App() {
         <FilterBar
           genres={genres}
           activeGenre={activeGenre}
-          onGenreChange={setActiveGenre}
+          onGenreChange={handleGenreChange}
         />
         <ReservationForm books={books} />
         <LoanPanel loans={loans} onReturn={handleReturn} />
+        <ActivityPanel />
         <BookGrid
           books={visibleBooks}
           loans={loans}

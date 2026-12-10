@@ -12,18 +12,22 @@ function ReservationForm({books}) {
         const trimmedEmail = email.trim()
         const atIndex = trimmedEmail.indexOf('@')
         const dotIndex = trimmedEmail.indexOf('.', atIndex + 1)
+        const isEmailValid =
+            atIndex > 0 &&
+            dotIndex > atIndex + 1 &&
+            dotIndex < trimmedEmail.length - 1
 
         if(!bookID){
-            setError('selecione um livro para continuar')
-            setConfirmation('')
-                return
-        }
-        if(atIndex <= 0 || dotIndex <= atIndex+1 || dotIndex === trimmedEmail.length - 1){
-            setError('digite seu email')
+            setError('Selecione um livro para continuar.')
             setConfirmation('')
             return
         }
-        const selectedBook = books.find((book)=> String(bookID) === bookID)
+        if(!isEmailValid){
+            setError('Digite seu e-mail para continuar.')
+            setConfirmation('')
+            return
+        }
+        const selectedBook = books.find((book)=> String(book.id) === bookID)
         if(!selectedBook){
             setError('selecione um livro valido')
             setConfirmation('')
@@ -49,7 +53,7 @@ function ReservationForm({books}) {
             <p className='mt-1 text-sm text-slate-600 dark:text-slate400'>
                 Informe o email e o livro para confirmar sua solicitação
             </p>
-            <form onSubmit={handleSubmit} className='mt-4 grid gap-4 sm:grid-cols-2'>
+            <form onSubmit={handleSubmit} noValidate className='mt-4 grid gap-4 sm:grid-cols-2'>
                 <div>
                     <label htmlFor="reservation-book"
                     className='mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200'>
@@ -100,6 +104,11 @@ function ReservationForm({books}) {
 
             {error && (
                 <p role='alert' className='mt-3 text-sm text-rose-700 dark:text-rose-400'>
+                    {error}
+                </p>
+            )}
+            {confirmation && (
+                <p role='status' className='mt-3 text-sm text-emerald-700 dark:text-emerald-400'>
                     {confirmation}
                 </p>
             )}
